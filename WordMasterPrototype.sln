@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36915.13 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WordMasterPrototype", "WordMasterPrototype\WordMasterPrototype.csproj", "{E65BCA65-4F81-4CC1-854B-2836CC4BF4B7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E65BCA65-4F81-4CC1-854B-2836CC4BF4B7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E65BCA65-4F81-4CC1-854B-2836CC4BF4B7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E65BCA65-4F81-4CC1-854B-2836CC4BF4B7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E65BCA65-4F81-4CC1-854B-2836CC4BF4B7}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4B891434-6CFE-408D-B702-611AB0E53F4B}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,29 @@
+﻿@model GameState
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container">
+    <form asp-action="Index" asp-controller="Game" method="post" class="mb-5">
+        <label asp-for="WordLength" class="form-label">Word Length</label>
+        <select asp-for="WordLength" class="form-select">
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+        </select>
+
+        <label asp-for="GuessAttempts" class="form-label">Guess Attempts</label>
+        <select asp-for="GuessAttempts" class="form-select">
+            <option value="8">8</option>
+            <option value="7">7</option>
+            <option value="6">6</option>
+            <option value="5">5</option>
+        </select>
+
+        <label asp-for="RequireGuessedLetters">Require Guessed Letters in Future Guesses</label>
+        <input asp-for="RequireGuessedLetters" type="checkbox" />
+
+        <button type="submit" class="btn btn-primary">Play</button>
+    </form>
+</div>

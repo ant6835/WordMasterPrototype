@@ -1,0 +1,92 @@
+﻿@model GameState
+@{
+    ViewData["Title"] = "Game";
+}
+
+@if (!Model.WonGame)
+{
+	<form asp-action="Guess" asp-controller="Game" method="post" class="mb-5">
+		<div asp-validation-summary="All" class="text-danger"></div>
+
+		<input type="hidden" asp-for="WordLength" />
+		<input type="hidden" asp-for="GuessAttempts" />
+		<input type="hidden" asp-for="RequireGuessedLetters" />
+		<input type="hidden" asp-for="TargetWord" />
+		<input type="hidden" asp-for="TotalGuesses" />
+		<input type="hidden" asp-for="CorrectLetters" />
+		<input type="hidden" asp-for="WonGame" />
+
+		@for (int i = 0; i < Model.PreviousGuesses.Count; i++)
+		{
+			<input type="hidden" name="PreviousGuesses" value="@Model.PreviousGuesses[i]" />
+		}
+
+		<div class="mb-3">
+			<label asp-for="CurrentGuess" class="form-label">Guess</label>
+			<input asp-for="CurrentGuess" class="form-control">
+		</div>
+
+		<button type="submit" class="btn btn-primary">Guess Word</button>
+	</form>
+}
+else
+{
+	<h2>You Won!</h2>
+}
+
+<div class="mb-3">
+	<form asp-action="Index" asp-controller="Game" method="post" class="d-inline">
+		<input type="hidden" asp-for="WordLength" />
+		<input type="hidden" asp-for="GuessAttempts" />
+		<input type="hidden" asp-for="RequireGuessedLetters" />
+		<button type="submit" class="btn btn-success">
+			New Game
+		</button>
+	</form>
+
+	<form asp-action="Quit" asp-controller="Game" method="post" class="d-inline">
+		<button type="submit" class="btn btn-danger">
+			Give Up
+		</button>
+	</form>
+</div>
+
+<div class="d-flex flex-column align-items-center gap-2 mb-4">
+	@for (int g = 0; g < Model.GuessAttempts; g++)
+	{
+		string word = "";
+		if (Model.PreviousGuesses.Count > g)
+		{
+			word = Model.PreviousGuesses[g];
+		}
+
+		<div class="d-flex flex-row gap-2">
+			@for (int i = 0; i < Model.WordLength; i++)
+			{
+				char letter = string.IsNullOrEmpty(word) ? ' ' : word[i];
+
+				string color = "bg-light text-dark";
+
+				if (!string.IsNullOrEmpty(word))
+				{
+					if (word[i] == Model.TargetWord[i])
+					{
+						color = "bg-success text-white";
+					}
+					else if (Model.TargetWord.Contains(word[i]))
+					{
+						color = "bg-warning text-dark";
+					}
+					else
+					{
+						color = "bg-secondary text-dark";
+					}
+				}
+
+				<div class="letter-box border rounded p-5 @color">
+					@letter
+				</div>
+			}
+		</div>
+	}
+</div>
