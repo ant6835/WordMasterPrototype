@@ -1,14 +1,31 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using WordMasterPrototype.Data;
 using WordMasterPrototype.Models;
 
 namespace WordMasterPrototype.Controllers
 {
     public class GameController : Controller
     {
+        GameContext context { get; set; }
+        Random random { get; set; }
+
+        public GameController(GameContext ctx)
+        {
+            context = ctx;
+            random = new Random();
+        }
+
         public IActionResult Index(GameState gameState)
         {
-            // get target word from database
-            gameState.TargetWord = "guess";
+            gameState.TargetWord = context.Words
+                .Where(w => w.Length == gameState.WordLength)
+                .OrderBy(w => Guid.NewGuid())
+                .Select(w => w.Value)
+                .FirstOrDefault();
+            if (string.IsNullOrEmpty(gameState.TargetWord))
+            {
+                return RedirectToAction("Index", "Home");
+            }
 
             TempData.Clear();
 
@@ -70,11 +87,18 @@ namespace WordMasterPrototype.Controllers
             // store previous guess
             gameState.PreviousGuesses.Add(gameState.CurrentGuess);
             gameState.TotalGuesses++;
+            ModelState.Remove(nameof(gameState.TotalGuesses));
 
             // check if game is won
             if (gameState.TargetWord == gameState.CurrentGuess)
             {
                 gameState.WonGame = true;
+            }
+
+            // check if game is lost
+            if (gameState.TotalGuesses >= gameState.GuessAttempts)
+            {
+                gameState.LostGame = true;
             }
 
             return View("Index", gameState);

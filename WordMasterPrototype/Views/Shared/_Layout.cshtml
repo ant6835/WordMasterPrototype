@@ -10,26 +10,27 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
             <div class="container-fluid">
-                <h2>
-                    Wordmaster
-                </h2>
-                <ul>
-                    <li>
-                        <a asp-action="Index">Home</a>
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        <a asp-action="Stats">Stats</a>
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        <a asp-action="Account">Account</a>
-                    </li>
-                </ul>
+                <a class="navbar-brand" asp-action="Index" asp-controller="Home">Wordmaster</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-action="Index" asp-controller="Home">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-action="Stats" asp-controller="Home">Stats</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-action="Account" asp-controller="Home">Account</a>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </nav>
     </header>

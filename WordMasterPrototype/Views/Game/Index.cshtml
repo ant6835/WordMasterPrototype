@@ -5,29 +5,37 @@
 
 @if (!Model.WonGame)
 {
-	<form asp-action="Guess" asp-controller="Game" method="post" class="mb-5">
-		<div asp-validation-summary="All" class="text-danger"></div>
+	if (Model.LostGame)
+	{
+		<h2>You lost! The word was @Model.TargetWord.ToUpper()</h2>
+	}
+	else
+	{
+		<form asp-action="Guess" asp-controller="Game" method="post" class="mb-5">
+			<div asp-validation-summary="All" class="text-danger"></div>
 
-		<input type="hidden" asp-for="WordLength" />
-		<input type="hidden" asp-for="GuessAttempts" />
-		<input type="hidden" asp-for="RequireGuessedLetters" />
-		<input type="hidden" asp-for="TargetWord" />
-		<input type="hidden" asp-for="TotalGuesses" />
-		<input type="hidden" asp-for="CorrectLetters" />
-		<input type="hidden" asp-for="WonGame" />
+			<input type="hidden" asp-for="WordLength" />
+			<input type="hidden" asp-for="GuessAttempts" />
+			<input type="hidden" asp-for="RequireGuessedLetters" />
+			<input type="hidden" asp-for="TargetWord" />
+			<input type="hidden" asp-for="TotalGuesses" />
+			<input type="hidden" asp-for="CorrectLetters" />
+			<input type="hidden" asp-for="WonGame" />
+			<input type="hidden" asp-for="LostGame" />
 
-		@for (int i = 0; i < Model.PreviousGuesses.Count; i++)
-		{
-			<input type="hidden" name="PreviousGuesses" value="@Model.PreviousGuesses[i]" />
-		}
+			@for (int i = 0; i < Model.PreviousGuesses.Count; i++)
+			{
+				<input type="hidden" name="PreviousGuesses" value="@Model.PreviousGuesses[i]" />
+			}
 
-		<div class="mb-3">
-			<label asp-for="CurrentGuess" class="form-label">Guess</label>
-			<input asp-for="CurrentGuess" class="form-control">
-		</div>
+			<div class="mb-3">
+				<label asp-for="CurrentGuess" class="form-label">Guess</label>
+				<input asp-for="CurrentGuess" class="form-control">
+			</div>
 
-		<button type="submit" class="btn btn-primary">Guess Word</button>
-	</form>
+			<button type="submit" class="btn btn-primary">Guess Word</button>
+		</form>
+	}
 }
 else
 {
@@ -54,12 +62,45 @@ else
 <div class="d-flex flex-column align-items-center gap-2 mb-4">
 	@for (int g = 0; g < Model.GuessAttempts; g++)
 	{
+		// 0 gray, 1 green, 2 yellow
+		int[] letterColors = new int[Model.WordLength];
 		string word = "";
 		if (Model.PreviousGuesses.Count > g)
 		{
 			word = Model.PreviousGuesses[g];
+
+			char[] targetCheck = Model.TargetWord.ToCharArray();
+			char[] wordCheck = word.ToCharArray();
+
+			// check greens first
+			for (int i = 0; i < Model.WordLength; i++)
+			{
+				if (wordCheck[i] == targetCheck[i])
+				{
+					letterColors[i] = 1;
+					targetCheck[i] = ' ';
+					wordCheck[i] = ' ';
+				}
+			}
+
+			// then check for yellows
+			for (int i = 0; i < Model.WordLength; i++)
+			{
+				if (wordCheck[i] == ' ') continue;
+
+				for (int j = 0; j < Model.WordLength; j++)
+				{
+					if (targetCheck[j] == wordCheck[i])
+					{
+						letterColors[i] = 2;
+						targetCheck[j] = ' ';
+						break;
+					}
+				}
+			}
 		}
 
+		word = word.ToUpperInvariant();
 		<div class="d-flex flex-row gap-2">
 			@for (int i = 0; i < Model.WordLength; i++)
 			{
@@ -69,12 +110,12 @@ else
 
 				if (!string.IsNullOrEmpty(word))
 				{
-					if (word[i] == Model.TargetWord[i])
+					if (letterColors[i] == 1)
 					{
 						color = "bg-success text-white";
 					}
-					else if (Model.TargetWord.Contains(word[i]))
-					{
+					else if (letterColors[i] == 2)
+				{
 						color = "bg-warning text-dark";
 					}
 					else
@@ -83,7 +124,7 @@ else
 					}
 				}
 
-				<div class="letter-box border rounded p-5 @color">
+				<div class="letter-box border rounded text-center @color">
 					@letter
 				</div>
 			}

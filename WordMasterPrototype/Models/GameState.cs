@@ -12,7 +12,10 @@
         public string? TargetWord { get; set; }
         public string? CorrectLetters { get; set; }
         public int TotalGuesses { get; set; }
+
         public bool WonGame { get; set; }
+        public bool LostGame { get; set; }
+        
         public List<string> PreviousGuesses { get; set; } = new();
     }
 }

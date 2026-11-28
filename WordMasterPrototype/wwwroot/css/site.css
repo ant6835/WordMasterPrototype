@@ -16,3 +16,14 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+.letter-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: bold;
+    padding: 0;
+    width: 5rem;
+    height: 5rem;
+}
