@@ -9,6 +9,8 @@ namespace WordMasterPrototype.Data
 
         public DbSet<Word> Words { get; set; } = null!;
 
+        public DbSet<Account> Accounts { get; set; } = null!;
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             List<string> words = new()

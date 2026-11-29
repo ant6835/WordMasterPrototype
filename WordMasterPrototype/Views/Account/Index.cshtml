@@ -1,0 +1,66 @@
+﻿@model Account
+@{
+	ViewData["Title"] = "Account";
+}
+
+@if (TempData.ContainsKey("Error"))
+{
+	<div class="alert alert-danger">
+		@TempData["Error"]
+	</div>
+}
+
+@if (TempData.ContainsKey("Success"))
+{
+	<div class="alert alert-success">
+		@TempData["Success"]
+	</div>
+}
+
+@if (Model.AccountId == -1)
+{
+	<h2>Login</h2>
+
+	<form asp-action="Login" asp-controller="Account" method="post" class="mb-5">
+		<div asp-validation-summary="All" class="text-danger"></div>
+		<div class="form-group">
+			<label asp-for="Username">Username</label>
+			<input asp-for="Username" type="text" class="form-control" />
+		</div>
+
+		<div class="form-group">
+			<label asp-for="Password">Password</label>
+			<input asp-for="Password" type="password" class="form-control" autocomplete="off" />
+		</div>
+
+		<button type="submit" class="btn-primary mt-2">Login</button>
+	</form>
+
+	<h2>Create Account</h2>
+
+	<form asp-action="CreateAccount" asp-controller="Account" method="post" class="mb-5">
+		<div asp-validation-summary="All" class="text-danger"></div>
+		<div class="form-group">
+			<label asp-for="Username">Username</label>
+			<input asp-for="Username" type="text" class="form-control" />
+		</div>
+
+		<div class="form-group">
+			<label asp-for="Password">Password</label>
+			<input asp-for="Password" type="password" class="form-control" autocomplete="off" />
+		</div>
+
+		<button type="submit" class="btn-primary mt-2">Create</button>
+	</form>
+}
+else
+{
+	<h2>Hello, @Model.Username!</h2>
+
+	<form asp-action="Logout" asp-controller="Account" method="post" class="mb-5">
+		<input asp-for="Username" type="hidden" />
+		<input asp-for="Password" type="hidden" />
+	
+		<button type="submit" class="btn-danger">Logout</button>
+	</form>
+}
