@@ -17,5 +17,7 @@
         public bool LostGame { get; set; }
         
         public List<string> PreviousGuesses { get; set; } = new();
+
+        public bool GameIsSaved { get; set; } = false;
     }
 }

@@ -22,6 +22,7 @@
 			<input type="hidden" asp-for="CorrectLetters" />
 			<input type="hidden" asp-for="WonGame" />
 			<input type="hidden" asp-for="LostGame" />
+			<input type="hidden" asp-for="GameIsSaved" />
 
 			@for (int i = 0; i < Model.PreviousGuesses.Count; i++)
 			{

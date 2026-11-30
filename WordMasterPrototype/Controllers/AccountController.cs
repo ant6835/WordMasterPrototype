@@ -91,9 +91,11 @@ namespace WordMasterPrototype.Controllers
                 return RedirectToAction("Index");
             }
 
-            Account? account = context.Accounts.FirstOrDefault(a => a.AccountId == userId);
+            List<GameStats> stats = context.GameStats
+                .Where(g => g.AccountId == userId)
+                .ToList();
 
-            return View("Stats", account);
+            return View("Stats", stats);
         }
     }
 }

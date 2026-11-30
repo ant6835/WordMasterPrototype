@@ -89,19 +89,44 @@ namespace WordMasterPrototype.Controllers
             gameState.TotalGuesses++;
             ModelState.Remove(nameof(gameState.TotalGuesses));
 
-            // check if game is won
-            if (gameState.TargetWord == gameState.CurrentGuess)
+            // check if game is concluded
+            bool gotWord = gameState.TargetWord == gameState.CurrentGuess;
+            if (gotWord || gameState.TotalGuesses >= gameState.GuessAttempts)
             {
-                gameState.WonGame = true;
-            }
-
-            // check if game is lost
-            if (gameState.TotalGuesses >= gameState.GuessAttempts)
-            {
-                gameState.LostGame = true;
+                gameState.WonGame = gotWord;
+                gameState.LostGame = !gameState.WonGame;
+                SaveGameStats(gameState);
             }
 
             return View("Index", gameState);
+        }
+
+        public void SaveGameStats(GameState gameState)
+        {
+            if (gameState.GameIsSaved) return;
+
+            int? userId = HttpContext.Session.GetInt32("UserId");
+            if (userId == null)
+            {
+                return;
+            }
+
+            GameStats stats = new GameStats
+            {
+                AccountId = userId.Value,
+                Word = gameState.TargetWord,
+                WordLength = gameState.WordLength,
+                GuessAttempts = gameState.GuessAttempts,
+                GuessesUsed = gameState.TotalGuesses,
+                PackedGuesses = string.Join(",", gameState.PreviousGuesses),
+                WonGame = gameState.WonGame,
+                GameDate = DateTime.Now,
+            };
+
+            gameState.GameIsSaved = true;
+
+            context.GameStats.Add(stats);
+            context.SaveChanges();
         }
     }
 }
