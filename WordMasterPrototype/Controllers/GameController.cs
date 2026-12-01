@@ -45,7 +45,7 @@ namespace WordMasterPrototype.Controllers
             TempData.Keep();
 
             // ensure data is valid
-            if (gameState is null || gameState.TargetWord is null || gameState.CurrentGuess is null)
+            if (gameState is null || gameState.TargetWord is null)
                 return RedirectToAction("Index", "Home");
             if (string.IsNullOrWhiteSpace(gameState.CurrentGuess))
             {
@@ -103,6 +103,8 @@ namespace WordMasterPrototype.Controllers
 
         public void SaveGameStats(GameState gameState)
         {
+            // if logged in, save this game's stats
+
             if (gameState.GameIsSaved) return;
 
             int? userId = HttpContext.Session.GetInt32("UserId");

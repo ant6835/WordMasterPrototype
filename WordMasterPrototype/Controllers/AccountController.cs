@@ -82,7 +82,7 @@ namespace WordMasterPrototype.Controllers
         }
 
         [HttpGet]
-        public IActionResult Stats()
+        public IActionResult Stats(int? wordLength, int? guessAttempts, bool? gameResult)
         {
             int? userId = HttpContext.Session.GetInt32("UserId");
 
@@ -91,11 +91,32 @@ namespace WordMasterPrototype.Controllers
                 return RedirectToAction("Index");
             }
 
-            List<GameStats> stats = context.GameStats
-                .Where(g => g.AccountId == userId)
+            IQueryable<GameStats> stats = context.GameStats
+                .Where(g => g.AccountId == userId);
+
+            if (wordLength.HasValue)
+            {
+                stats = stats.Where(g => g.WordLength == wordLength.Value);
+                ViewBag.SelectedWordLength = wordLength;
+            }
+
+            if (guessAttempts.HasValue)
+            {
+                stats = stats.Where(g => g.GuessAttempts == guessAttempts.Value);
+                ViewBag.SelectedGuessAttempts = guessAttempts;
+            }
+
+            if (gameResult.HasValue)
+            {
+                stats = stats.Where(g => g.WonGame == gameResult.Value);
+                ViewBag.SelectedGameResult = gameResult;
+            }
+
+            List<GameStats> gameStats = stats
+                .OrderByDescending(g => g.GameDate)
                 .ToList();
 
-            return View("Stats", stats);
+            return View("Stats", gameStats);
         }
     }
 }
